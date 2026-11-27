@@ -1346,7 +1346,7 @@ Predicted hourly wage with 25 years of schooling: $24.10</code></pre>
 <p>The URL below contains the 2011 CPS respondents: one row per person, with the same columns as the <code>cps</code> dataframe we used in Section 5.</p>
 <p>https://oballinger.github.io/BASC0005/data/assessed/w07_cps_2011.csv</p>
 <p>Note that the file may have been corrupted; some values or labels may be wrong, so make sure to sense-check your data before answering.</p>
-<p><strong>QUESTION: Build <code>reg_df</code> from this file as in Section 5 (remove any invalid wages first, then drop outliers more than 3 IQRs beyond the quartiles, then take logs). Regress <code>logwage</code> on <code>sch</code> with robust (HC1) standard errors, as in <code>m_sch</code>. By what percentage is each extra year of schooling associated with higher hourly wages? Use the exact conversion <span class="math inline">\(100\,(e^{\hat\beta}-1)\)</span> and give your answer to the nearest whole number.</strong></p>
+<p><strong>QUESTION: Using this file (2011), build <code>reg_df</code> and fit <code>m_sch</code> as in Section 5. By what percentage is each extra year of schooling associated with higher hourly wages? (nearest whole number)</strong></p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="co"># your code here</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
