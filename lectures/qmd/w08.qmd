@@ -314,32 +314,16 @@ Slide text: PA         NJ
 - **Bandwidth**:
     - If we compare areas in PA and NJ within a small distance of the border between these states, they are probably going to be very similar in terms of demographics, economic structure, etc.
 
-## Conditions
+## {background-image="img/w08/slide_035.jpg" background-size="contain" .fallback}
 <!-- slide 35 -->
-
-1. A continuous eligibility index
-    - A continuous measure on which the population of interest is ranked (i.e. test score, poverty score, age).
-1. A clearly defined cutoff point
-    - A point on the index above or below which the population is determined to be eligible for the program.
-    - For example, students with a test score of at least 80 of 100 might be eligible for a scholarship, households with a poverty score less than 60 out of 100 might be eligible for food stamps, and individuals age 67 and older might be eligible for pension. The cutoff points in these examples are 80, 60, and 67, respectively. The cutoff point may also be referred to as the threshold.
-
-## {background-image="img/w08/slide_036.jpg" background-size="contain" .fallback}
-<!-- slide 36 -->
 
 
 ::: notes
-Slide text: Assumption 1 · The eligibility index should be continuous around the cutoff point. There should be no jumps in the eligibility index at the cutoff point or any other sign of individuals manipulating their eligibility index in order to increase their chances of being included in or excluded from the program. · Heaping around the cutoff · Continuous distribution
+Slide text: Assumption: No Sorting Around the Cutoff · The eligibility index should be continuous around the cutoff point. There should be no jumps in the eligibility index at the cutoff point or any other sign of individuals manipulating their eligibility index in order to increase their chances of being included in or excluded from the program. · Heaping around the cutoff · Continuous distribution
 :::
 
-## Assumption 2
-<!-- slide 37 -->
-
-- Individuals close to the cutoff point should be very similar, on average, in observed and unobserved characteristics.
-    - In the RDD framework, this means that the distribution of the **observed and unobserved variables should be continuous around the threshold.**
-    - Even though researchers can check similarity between observed covariates, the similarity between unobserved characteristics must be assumed. This is considered a plausible assumption to make for individuals very close to the cutoff point, that is, for a relatively narrow window.
-
-## {background-image="img/w08/slide_038.jpg" background-size="contain" .fallback}
-<!-- slide 38 -->
+## {background-image="img/w08/slide_036.jpg" background-size="contain" .fallback}
+<!-- slide 36 -->
 
 
 ::: notes
@@ -347,7 +331,7 @@ Slide text: Treatment Assignment
 :::
 
 ## Observed Outcomes
-<!-- slide 39 -->
+<!-- slide 37 -->
 
 ::: {.columns}
 :::: {.column width="40%"}
@@ -359,7 +343,7 @@ There appears to be a jump in the observed values of the outcome variable (earni
 :::
 
 ## Potential Outcomes
-<!-- slide 40 -->
+<!-- slide 38 -->
 
 ::: {.columns}
 :::: {.column width="41%"}
@@ -370,32 +354,16 @@ We can use the discontinuity created by the treatment to estimate the effect of 
 ::::
 :::
 
-## {background-image="img/w08/slide_041.jpg" background-size="contain" .fallback}
-<!-- slide 41 -->
+## {background-image="img/w08/slide_039.jpg" background-size="contain" .fallback}
+<!-- slide 39 -->
 
 
 ::: notes
 Slide text: Linear, Same Slopes
 :::
 
-## {background-image="img/w08/slide_042.jpg" background-size="contain" .fallback}
-<!-- slide 42 -->
-
-
-::: notes
-Slide text: Linear, Different Slopes
-:::
-
-## {background-image="img/w08/slide_043.jpg" background-size="contain" .fallback}
-<!-- slide 43 -->
-
-
-::: notes
-Slide text: Non-Linear
-:::
-
 ## {.notitle}
-<!-- slide 44 -->
+<!-- slide 40 -->
 
 ::: {.columns}
 :::: {.column width="35%"}
@@ -407,21 +375,18 @@ Slide text: Non-Linear
 :::
 
 ## {.notitle}
-<!-- slide 45 -->
+<!-- slide 41 -->
 
 ![](img/w08/de2892b046ca189.png){.r-stretch fig-align="center"}
 
-## {background-image="img/w08/56063654b8.jpg" background-size="contain"}
-<!-- slide 46 -->
-
 # Case Study: Irrigation and Insurgency
-<!-- slide 47 -->
+<!-- slide 42 -->
 
 ## Does irrigation reduce insurgent recruitment in Southeastern Turkey? {.center}
-<!-- slide 48 -->
+<!-- slide 43 -->
 
 ## Kurdish Insurgency
-<!-- slide 49 -->
+<!-- slide 44 -->
 
 ::: {.columns}
 :::: {.column width="41%"}
@@ -435,7 +400,7 @@ Slide text: Non-Linear
 :::
 
 ## Southeastern Anatolia Project (GAP)
-<!-- slide 50 -->
+<!-- slide 45 -->
 
 ::: {.columns}
 :::: {.column width="55%"}
@@ -452,8 +417,8 @@ Slide text: Non-Linear
 ::::
 :::
 
-## {background-image="img/w08/slide_051.jpg" background-size="contain" .fallback}
-<!-- slide 51 -->
+## {background-image="img/w08/slide_046.jpg" background-size="contain" .fallback}
+<!-- slide 46 -->
 
 
 ::: notes
@@ -461,7 +426,7 @@ Slide text: (Government  · Of  · Turkey) · 1. Intro
 :::
 
 ## Interviews with Farmers
-<!-- slide 52 -->
+<!-- slide 47 -->
 
 ::: {.columns}
 :::: {.column width="59%"}
@@ -480,16 +445,16 @@ Intro
 ::::
 :::
 
-## {background-image="img/w08/slide_053.jpg" background-size="contain" .fallback}
-<!-- slide 53 -->
+## {background-image="img/w08/slide_048.jpg" background-size="contain" .fallback}
+<!-- slide 48 -->
 
 
 ::: notes
 Slide text: Irrigation · 2. Data Collection · Data Source: LANDSAT 8
 :::
 
-## {background-image="img/w08/slide_054.jpg" background-size="contain" .fallback}
-<!-- slide 54 -->
+## {background-image="img/w08/slide_049.jpg" background-size="contain" .fallback}
+<!-- slide 49 -->
 
 
 ::: notes
@@ -497,7 +462,7 @@ Slide text: Irrigation · Derived from satellite imagery analysis (NASA Landsat 
 :::
 
 ## Recruitment
-<!-- slide 55 -->
+<!-- slide 50 -->
 
 ::: {.columns}
 :::: {.column width="48%"}
@@ -509,14 +474,14 @@ Slide text: Irrigation · Derived from satellite imagery analysis (NASA Landsat 
 :::
 
 ## {.smaller}
-<!-- slide 56 -->
+<!-- slide 51 -->
 
 ![](img/w08/5e815a133d.png){.r-stretch fig-align="center"}
 
 2. Data Collection
 
 ## RDD Framework
-<!-- slide 57 -->
+<!-- slide 52 -->
 
 - **Question**: Does irrigation reduce recruitment?
 - **Endogenous variable**:
@@ -527,16 +492,16 @@ Slide text: Irrigation · Derived from satellite imagery analysis (NASA Landsat 
     - If we compare *just* above and *just* below the altitude of a dam, they’re probably going to be pretty similar in terms of demographics, politics, economy.
     - We could even make a plausible argument that the main difference between them is the ability to access irrigation
 
-## {background-image="img/w08/slide_058.jpg" background-size="contain" .fallback}
-<!-- slide 58 -->
+## {background-image="img/w08/slide_053.jpg" background-size="contain" .fallback}
+<!-- slide 53 -->
 
 
 ::: notes
 Slide text: Treatment Variable · 3. Empirical Strategy
 :::
 
-## {background-image="img/w08/slide_059.jpg" background-size="contain" .fallback}
-<!-- slide 59 -->
+## {background-image="img/w08/slide_054.jpg" background-size="contain" .fallback}
+<!-- slide 54 -->
 
 
 ::: notes
@@ -544,67 +509,19 @@ Slide text: Terrain and Irrigation · 5km x 5km cells · 3. Empirical Strategy
 :::
 
 ## {.notitle}
-<!-- slide 60 -->
+<!-- slide 55 -->
 
 ![](img/w08/1215dadf6c.png){.r-stretch fig-align="center"}
 
 ## Main Findings
-<!-- slide 61 -->
+<!-- slide 56 -->
 
 - Irrigation is negatively related to conflict incidence and recruitment.
 - Panel models indicate that a **27km****2** **increase in irrigated area leads to a 49% drop in the probability of conflict.**
 - Cross-sectional models suggest that **a fully irrigated 25km² area is 58% less likely than the average cell to experience a conflict event** involving Kurdish rebels during the 2016-2019 period
 
-## Where RDD Shows Up: Close Elections
-<!-- slide 62 -->
-
-- **Question**: Do members of Party A curtail women’s rights?
-- **Running variable**:
-    - Vote share– districts that are strongholds for Party A will be different in terms of their social, economic and cultural factors compared to strongholds of Party B.
-- **Exogenous cutoff**:
-    - Sharp, victory/loss (assuming a 2 party system, 50% vote share)
-- **Bandwidth**:
-    - 50%±4%
-    - If we compare districts where candidates of that party narrowly won against those where they narrowly lost, those districts are very similar in terms of their **unobserved characteristics**
-
-## Fuzzy Regression Discontinuity
-<!-- slide 63 -->
-
-- Threshold may not perfectly determine treatment exposure, but **it creates a discontinuity in the probability of treatment exposure**
-- Incentives to participate in a program may change discontinuously at a threshold, but the incentives are not powerful enough to move all units from non-participation to participation
-- We can use such discontinuities to produce instrumental variable estimators of the effect of the treatment (close to the discontinuity)
-
-## Sharp vs. Fuzzy RDD
-<!-- slide 64 -->
-
-![](img/w08/ed2e21f188.png){.r-stretch fig-align="center"}
-
-## {background-image="img/w08/slide_065.jpg" background-size="contain" .fallback}
-<!-- slide 65 -->
-
-
-::: notes
-Slide text: Assigned versus observed treatment
-:::
-
-## {background-image="img/w08/slide_066.jpg" background-size="contain" .fallback}
-<!-- slide 66 -->
-
-
-::: notes
-Slide text: First stage · Estimating uptake based on assignment to treatment group:
-:::
-
-## {background-image="img/w08/slide_067.jpg" background-size="contain" .fallback}
-<!-- slide 67 -->
-
-
-::: notes
-Slide text: Second stage
-:::
-
 ## Auditing a Causal Claim
-<!-- slide 68 -->
+<!-- slide 57 -->
 
 Questions to ask of any DiD or RDD, including one an AI wrote for you:
 
@@ -614,6 +531,6 @@ Questions to ask of any DiD or RDD, including one an AI wrote for you:
 - **Who does it apply to?** DiD: the treated group. RDD: only units near the cutoff.
 
 ## Any Questions?
-<!-- slide 69 -->
+<!-- slide 58 -->
 
 [[o.ballinger@ucl.ac.uk](mailto:o.ballinger@ucl.ac.uk)]{style="display:block;text-align:center"}
