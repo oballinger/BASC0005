@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.3.326">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>BASC0005 - Image Embeddings</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../slides/w10.html" rel="next">
+<link href="../slides/w09.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 20,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit"
+  }
+}</script>
+
+<script type="text/javascript">
+
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-154866877-2', 'auto');
+
+ga('send', {
+  hitType: 'pageview',
+  'anonymizeIp': true,
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script>
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-sidebar floating">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+      <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../slides/w09.html">Week 9 · Embeddings</a></li><li class="breadcrumb-item"><a href="../notebooks/W09. Embeddings.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Workshop: Embeddings</span></a></li></ol></nav>
+      <a class="flex-grow-1" role="button" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+      </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="../index.html" class="sidebar-logo-link">
+      <img src="../logo2.png" alt="" class="sidebar-logo py-0 d-lg-inline d-none">
+      </a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">BASC0005</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/oballinger/BASC0005/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text">Week 1 · Introduction</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/w01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W01. Python Recap.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Python Recap</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text">Week 2 · Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/w02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W02. Pandas.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Pandas</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text">Week 3 · Spatial &amp; Networks</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/w03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W03. Spatial Data.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Spatial Data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text">Week 4 · Text as Data</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/w04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W04. Natural Language Processing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Natural Language Processing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text">Week 5 · Sampling</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/w05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W05. Distributions and Basic Statistics.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Distributions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text">Reading Week</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/RW. Merging and Joining.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Merging and Joining</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text">Week 6 · Hypothesis Testing</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/w06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W06. Hypothesis Testing.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Hypothesis Testing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text">Week 7 · Regression</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/w07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W07. Linear Regression.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Linear Regression</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text">Week 8 · Causal Inference</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/w08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W08. Causal Inference.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Causal Inference</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-expanded="true">
+ <span class="menu-text">Week 9 · Embeddings</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/w09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W09. Embeddings.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Workshop: Embeddings</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text">Week 10 · Supervised &amp; Unsupervised Learning</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../slides/w10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Lecture slides</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W09. Supervised Learning.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Supervised Learning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../notebooks/W10. Clustering.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Workshop: Clustering</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar,#quarto-sidebar-glass"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#workshop-9-open-in-colab" id="toc-workshop-9-open-in-colab" class="nav-link active" data-scroll-target="#workshop-9-open-in-colab"><em>Workshop 9</em> <img src="https://github.com/oballinger/BASC0005/blob/main/colab-badge.png?raw=1" class="img-fluid" alt="Open In Colab"></a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#cosine-similarity" id="toc-cosine-similarity" class="nav-link" data-scroll-target="#cosine-similarity">1. Cosine similarity</a>
+  <ul class="collapse">
+  <li><a href="#by-hand" id="toc-by-hand" class="nav-link" data-scroll-target="#by-hand">1.1 By hand</a></li>
+  <li><a href="#as-a-function" id="toc-as-a-function" class="nav-link" data-scroll-target="#as-a-function">1.2 As a function</a></li>
+  <li><a href="#exercise-1" id="toc-exercise-1" class="nav-link" data-scroll-target="#exercise-1">Exercise 1</a></li>
+  </ul></li>
+  <li><a href="#your-face-as-128-numbers" id="toc-your-face-as-128-numbers" class="nav-link" data-scroll-target="#your-face-as-128-numbers">2. Your face as 128 numbers</a>
+  <ul class="collapse">
+  <li><a href="#exercise-2" id="toc-exercise-2" class="nav-link" data-scroll-target="#exercise-2">Exercise 2</a></li>
+  <li><a href="#which-celebrity-do-you-look-like" id="toc-which-celebrity-do-you-look-like" class="nav-link" data-scroll-target="#which-celebrity-do-you-look-like">2.1 Which celebrity do you look like?</a></li>
+  <li><a href="#exercise-3" id="toc-exercise-3" class="nav-link" data-scroll-target="#exercise-3">Exercise 3</a></li>
+  <li><a href="#the-hypersphere-of-faces" id="toc-the-hypersphere-of-faces" class="nav-link" data-scroll-target="#the-hypersphere-of-faces">2.2 The hypersphere of faces</a></li>
+  </ul></li>
+  <li><a href="#satellite-photos" id="toc-satellite-photos" class="nav-link" data-scroll-target="#satellite-photos">3. Satellite photos</a>
+  <ul class="collapse">
+  <li><a href="#nearest-neighbours" id="toc-nearest-neighbours" class="nav-link" data-scroll-target="#nearest-neighbours">3.1 Nearest neighbours</a></li>
+  <li><a href="#exercise-4" id="toc-exercise-4" class="nav-link" data-scroll-target="#exercise-4">Exercise 4</a></li>
+  <li><a href="#search-with-words" id="toc-search-with-words" class="nav-link" data-scroll-target="#search-with-words">3.2 Search with words</a></li>
+  <li><a href="#exercise-5" id="toc-exercise-5" class="nav-link" data-scroll-target="#exercise-5">Exercise 5</a></li>
+  </ul></li>
+  <li><a href="#visualisation-a-map-of-the-embeddings" id="toc-visualisation-a-map-of-the-embeddings" class="nav-link" data-scroll-target="#visualisation-a-map-of-the-embeddings">4. Visualisation: a map of the embeddings</a>
+  <ul class="collapse">
+  <li><a href="#exercise-6" id="toc-exercise-6" class="nav-link" data-scroll-target="#exercise-6">Exercise 6</a></li>
+  </ul></li>
+  <li><a href="#assessed-question" id="toc-assessed-question" class="nav-link" data-scroll-target="#assessed-question">Assessed Question</a>
+  <ul class="collapse">
+  <li><a href="#recap" id="toc-recap" class="nav-link" data-scroll-target="#recap">Recap</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><div><i class="bi bi-github"></i></div><div class="action-links"><p><a href="https://github.dev/oballinger/BASC0005/blob/main/notebooks/W09. Embeddings.ipynb" class="toc-action">Edit this page</a></p></div></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Image Embeddings</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+</header>
+
+<section id="workshop-9-open-in-colab" class="level2">
+<h2 class="anchored" data-anchor-id="workshop-9-open-in-colab"><em>Workshop 9</em> <a href="https://colab.research.google.com/github/oballinger/BASC0005/blob/main/notebooks/W09.%20Embeddings.ipynb"><img src="https://github.com/oballinger/BASC0005/blob/main/colab-badge.png?raw=1" class="img-fluid" alt="Open In Colab"></a></h2>
+<p>An <strong>embedding</strong> model turns an image into a list of numbers (a <strong>vector</strong>). Similar images get similar vectors.</p>
+<p>This week has four core ideas:</p>
+<ol type="1">
+<li><strong>Cosine similarity</strong>: how similar are two vectors? By hand first, then as a function</li>
+<li><strong>Faces</strong>: turn your face into 128 numbers, and find your celebrity look-alike</li>
+<li><strong>Satellite photos</strong>: embeddings find similar photos much better than pixels, and you can search them with words</li>
+<li><strong>A map of the embeddings</strong>: t-SNE draws all the photos on one map</li>
+</ol>
+</section>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<p>The second cell is hidden. It downloads two face models, and adds helper functions for the webcam and for showing pictures. You do not need to read it.</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:19.534635Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:19.533406Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:20.099655Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:20.098800Z&quot;}" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np                       <span class="co"># numpy: maths on lists of numbers</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd                      <span class="co"># pandas: tables of data (dataframes)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt          <span class="co"># matplotlib: plots</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<div class="cell" data-cellview="form" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:20.102183Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:20.101956Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:21.565650Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:21.564597Z&quot;}" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#@title Setup: click the play button and wait. { display-mode: "form" }</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> io, urllib.request</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> cv2</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image, ImageOps</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics.pairwise <span class="im">import</span> cosine_similarity</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>ZOO <span class="op">=</span> <span class="st">"https://huggingface.co/opencv/"</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>urllib.request.urlretrieve(ZOO <span class="op">+</span> <span class="st">"face_detection_yunet/resolve/main/face_detection_yunet_2023mar.onnx"</span>, <span class="st">"find.onnx"</span>)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>urllib.request.urlretrieve(ZOO <span class="op">+</span> <span class="st">"face_recognition_sface/resolve/main/face_recognition_sface_2021dec.onnx"</span>, <span class="st">"embed.onnx"</span>)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>face_finder <span class="op">=</span> cv2.FaceDetectorYN.create(<span class="st">"find.onnx"</span>, <span class="st">""</span>, (<span class="dv">320</span>, <span class="dv">320</span>), <span class="fl">0.7</span>)   <span class="co"># finds faces in a photo</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>face_model <span class="op">=</span> cv2.FaceRecognizerSF.create(<span class="st">"embed.onnx"</span>, <span class="st">""</span>)                   <span class="co"># turns a face into 128 numbers</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> open_photo(data):                    <span class="co"># open a photo, turn it the right way up, and make it smaller</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    photo <span class="op">=</span> ImageOps.exif_transpose(Image.<span class="bu">open</span>(io.BytesIO(data))).convert(<span class="st">"RGB"</span>)</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    photo.thumbnail((<span class="dv">900</span>, <span class="dv">900</span>))</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> photo</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> upload_photo():                      <span class="co"># choose a photo from your computer</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="im">from</span> google.colab <span class="im">import</span> files</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    chosen <span class="op">=</span> files.upload()</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> chosen:</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"No photo was chosen. Run the cell again."</span>)</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> open_photo(<span class="bu">list</span>(chosen.values())[<span class="dv">0</span>])</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> take_photo():                        <span class="co"># take a photo with your webcam</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="im">import</span> base64</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="im">from</span> google.colab.output <span class="im">import</span> eval_js</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    data <span class="op">=</span> eval_js(<span class="st">'''(async () =&gt; {</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="st">      const div = document.createElement("div"), video = document.createElement("video"), button = document.createElement("button");</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="st">      button.textContent = "Take photo"; button.style.cssText = "display:block;font-size:18px;padding:8px 16px;margin:8px 0";</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="st">      video.style.maxWidth = "480px"; div.append(button, video); document.body.appendChild(div);</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a><span class="st">      const stream = await navigator.mediaDevices.getUserMedia({video: true});</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="st">      video.srcObject = stream; await video.play();</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="st">      google.colab.output.setIframeHeight(document.documentElement.scrollHeight, true);</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a><span class="st">      await new Promise(done =&gt; button.onclick = done);</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="st">      const c = document.createElement("canvas"); c.width = video.videoWidth; c.height = video.videoHeight;</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="st">      c.getContext("2d").drawImage(video, 0, 0);</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="st">      stream.getVideoTracks()[0].stop(); div.remove();</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="st">      return c.toDataURL("image/jpeg", 0.9);</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a><span class="st">    })()'''</span>)</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> open_photo(base64.b64decode(data.split(<span class="st">","</span>)[<span class="dv">1</span>]))</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> find_face(photo):                    <span class="co"># find the largest face in a photo, and cut it out</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    pixels <span class="op">=</span> cv2.cvtColor(np.array(photo), cv2.COLOR_RGB2BGR)</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>    face_finder.setInputSize((pixels.shape[<span class="dv">1</span>], pixels.shape[<span class="dv">0</span>]))</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    faces <span class="op">=</span> face_finder.detect(pixels)[<span class="dv">1</span>]</span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> faces <span class="kw">is</span> <span class="va">None</span>:</span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"No face found. Try a brighter photo that looks at the camera."</span>)</span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    largest <span class="op">=</span> <span class="bu">max</span>(faces, key<span class="op">=</span><span class="kw">lambda</span> f: f[<span class="dv">2</span>] <span class="op">*</span> f[<span class="dv">3</span>])</span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> face_model.alignCrop(pixels, largest)</span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> face_to_numbers(photo):              <span class="co"># find the face, show it, and turn it into 128 numbers</span></span>
+<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>    face <span class="op">=</span> find_face(photo)</span>
+<span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>    plt.figure(figsize<span class="op">=</span>(<span class="dv">2</span>, <span class="dv">2</span>))<span class="op">;</span> plt.imshow(face[:, :, ::<span class="op">-</span><span class="dv">1</span>])<span class="op">;</span> plt.axis(<span class="st">"off"</span>)<span class="op">;</span> plt.show()</span>
+<span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> face_model.feature(face).flatten()</span>
+<span id="cb2-59"><a href="#cb2-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-60"><a href="#cb2-60" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_celebs(rows):                   <span class="co"># show the photos of some celebrities, with their similarity</span></span>
+<span id="cb2-61"><a href="#cb2-61" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="bu">len</span>(rows), figsize<span class="op">=</span>(<span class="fl">2.6</span> <span class="op">*</span> <span class="bu">len</span>(rows), <span class="fl">3.2</span>))</span>
+<span id="cb2-62"><a href="#cb2-62" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ax, (_, r) <span class="kw">in</span> <span class="bu">zip</span>(axes, rows.iterrows()):</span>
+<span id="cb2-63"><a href="#cb2-63" aria-hidden="true" tabindex="-1"></a>        ax.imshow(Image.<span class="bu">open</span>(io.BytesIO(r[<span class="st">"photo"</span>])))</span>
+<span id="cb2-64"><a href="#cb2-64" aria-hidden="true" tabindex="-1"></a>        ax.set_title(r[<span class="st">"name"</span>] <span class="op">+</span> <span class="st">"</span><span class="ch">\n</span><span class="st">"</span> <span class="op">+</span> <span class="bu">str</span>(<span class="bu">round</span>(r[<span class="st">"similarity"</span>], <span class="dv">2</span>)), fontsize<span class="op">=</span><span class="dv">10</span>)<span class="op">;</span> ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb2-65"><a href="#cb2-65" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb2-66"><a href="#cb2-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-67"><a href="#cb2-67" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-68"><a href="#cb2-68" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-69"><a href="#cb2-69" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> place_photo(j):                      <span class="co"># one satellite photo, from the 'places' dataframe</span></span>
+<span id="cb2-70"><a href="#cb2-70" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Image.<span class="bu">open</span>(io.BytesIO(places[<span class="st">"photo"</span>][j]))</span>
+<span id="cb2-71"><a href="#cb2-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-72"><a href="#cb2-72" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show(numbers, titles):               <span class="co"># show some photos in a row</span></span>
+<span id="cb2-73"><a href="#cb2-73" aria-hidden="true" tabindex="-1"></a>    fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="bu">len</span>(numbers), figsize<span class="op">=</span>(<span class="fl">2.5</span> <span class="op">*</span> <span class="bu">len</span>(numbers), <span class="fl">2.9</span>))</span>
+<span id="cb2-74"><a href="#cb2-74" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ax, j, title <span class="kw">in</span> <span class="bu">zip</span>(axes, numbers, titles):</span>
+<span id="cb2-75"><a href="#cb2-75" aria-hidden="true" tabindex="-1"></a>        ax.imshow(place_photo(j))<span class="op">;</span> ax.set_title(title, fontsize<span class="op">=</span><span class="dv">10</span>)<span class="op">;</span> ax.axis(<span class="st">"off"</span>)</span>
+<span id="cb2-76"><a href="#cb2-76" aria-hidden="true" tabindex="-1"></a>    plt.show()</span>
+<span id="cb2-77"><a href="#cb2-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-78"><a href="#cb2-78" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_photos(number, best):           <span class="co"># show one photo, then its neighbours</span></span>
+<span id="cb2-79"><a href="#cb2-79" aria-hidden="true" tabindex="-1"></a>    show([number] <span class="op">+</span> <span class="bu">list</span>(best.index), [<span class="st">"PHOTO "</span> <span class="op">+</span> <span class="bu">str</span>(number) <span class="op">+</span> <span class="st">": "</span> <span class="op">+</span> places[<span class="st">"type"</span>][number]] <span class="op">+</span> <span class="bu">list</span>(places[<span class="st">"type"</span>][best.index]))</span>
+<span id="cb2-80"><a href="#cb2-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-81"><a href="#cb2-81" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> show_results(best):                  <span class="co"># show the photos in a search result, with their scores</span></span>
+<span id="cb2-82"><a href="#cb2-82" aria-hidden="true" tabindex="-1"></a>    show(<span class="bu">list</span>(best.index), [places[<span class="st">"type"</span>][j] <span class="op">+</span> <span class="st">": "</span> <span class="op">+</span> <span class="bu">str</span>(<span class="bu">round</span>(s, <span class="dv">2</span>)) <span class="cf">for</span> j, s <span class="kw">in</span> best.items()])</span>
+<span id="cb2-83"><a href="#cb2-83" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-84"><a href="#cb2-84" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw_map(kind<span class="op">=</span><span class="va">None</span>):                 <span class="co"># draw the photos on the t-SNE map; put a red box around one type</span></span>
+<span id="cb2-85"><a href="#cb2-85" aria-hidden="true" tabindex="-1"></a>    types <span class="op">=</span> <span class="bu">sorted</span>(<span class="bu">set</span>(places[<span class="st">"type"</span>]))</span>
+<span id="cb2-86"><a href="#cb2-86" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> kind <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span> <span class="kw">and</span> kind <span class="kw">not</span> <span class="kw">in</span> types:</span>
+<span id="cb2-87"><a href="#cb2-87" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Choose one of these types:"</span>, <span class="st">", "</span>.join(types))<span class="op">;</span> <span class="cf">return</span></span>
+<span id="cb2-88"><a href="#cb2-88" aria-hidden="true" tabindex="-1"></a>    fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">12</span>, <span class="dv">12</span>))</span>
+<span id="cb2-89"><a href="#cb2-89" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(places)):</span>
+<span id="cb2-90"><a href="#cb2-90" aria-hidden="true" tabindex="-1"></a>        x, y <span class="op">=</span> places[<span class="st">"map_x"</span>][j], places[<span class="st">"map_y"</span>][j]</span>
+<span id="cb2-91"><a href="#cb2-91" aria-hidden="true" tabindex="-1"></a>        chosen <span class="op">=</span> places[<span class="st">"type"</span>][j] <span class="op">==</span> kind</span>
+<span id="cb2-92"><a href="#cb2-92" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> j <span class="op">%</span> <span class="dv">2</span> <span class="kw">and</span> <span class="kw">not</span> chosen: <span class="cf">continue</span></span>
+<span id="cb2-93"><a href="#cb2-93" aria-hidden="true" tabindex="-1"></a>        ax.imshow(place_photo(j).resize((<span class="dv">48</span>, <span class="dv">48</span>)), extent<span class="op">=</span>(x <span class="op">-</span> <span class="fl">1.2</span>, x <span class="op">+</span> <span class="fl">1.2</span>, y <span class="op">-</span> <span class="fl">1.2</span>, y <span class="op">+</span> <span class="fl">1.2</span>), zorder<span class="op">=</span><span class="dv">3</span> <span class="cf">if</span> chosen <span class="cf">else</span> <span class="dv">2</span>)</span>
+<span id="cb2-94"><a href="#cb2-94" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> chosen: ax.add_patch(plt.Rectangle((x <span class="op">-</span> <span class="fl">1.2</span>, y <span class="op">-</span> <span class="fl">1.2</span>), <span class="fl">2.4</span>, <span class="fl">2.4</span>, fill<span class="op">=</span><span class="va">False</span>, edgecolor<span class="op">=</span><span class="st">"red"</span>, linewidth<span class="op">=</span><span class="dv">3</span>, zorder<span class="op">=</span><span class="dv">4</span>))</span>
+<span id="cb2-95"><a href="#cb2-95" aria-hidden="true" tabindex="-1"></a>    ax.set_xlim(places[<span class="st">"map_x"</span>].<span class="bu">min</span>() <span class="op">-</span> <span class="dv">2</span>, places[<span class="st">"map_x"</span>].<span class="bu">max</span>() <span class="op">+</span> <span class="dv">2</span>)</span>
+<span id="cb2-96"><a href="#cb2-96" aria-hidden="true" tabindex="-1"></a>    ax.set_ylim(places[<span class="st">"map_y"</span>].<span class="bu">min</span>() <span class="op">-</span> <span class="dv">2</span>, places[<span class="st">"map_y"</span>].<span class="bu">max</span>() <span class="op">+</span> <span class="dv">2</span>)</span>
+<span id="cb2-97"><a href="#cb2-97" aria-hidden="true" tabindex="-1"></a>    ax.axis(<span class="st">"off"</span>)<span class="op">;</span> plt.show()</span>
+<span id="cb2-98"><a href="#cb2-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-99"><a href="#cb2-99" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Ready!"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Ready!</code></pre>
+</div>
+</div>
+</section>
+<section id="cosine-similarity" class="level2">
+<h2 class="anchored" data-anchor-id="cosine-similarity">1. Cosine similarity</h2>
+<p>Here is the toy example from the lecture: three made-up embeddings, each with only 3 numbers. We put them in a dataframe: one row per vector, and one column per number.</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:21.568507Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:21.568163Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:21.580952Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:21.580037Z&quot;}" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>vectors <span class="op">=</span> pd.DataFrame({<span class="st">"X"</span>: [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">0</span>],          <span class="co"># the 1st number of each vector</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"Y"</span>: [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">1</span>],          <span class="co"># the 2nd number</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>                        <span class="st">"Z"</span>: [<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">3</span>]},         <span class="co"># the 3rd number</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>                       index<span class="op">=</span>[<span class="st">"a"</span>, <span class="st">"b"</span>, <span class="st">"c"</span>])    <span class="co"># the names of the vectors</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>vectors                                          <span class="co"># show the dataframe</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">X</th>
+<th data-quarto-table-cell-role="th">Y</th>
+<th data-quarto-table-cell-role="th">Z</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">a</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">b</td>
+<td>4</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">c</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:21.582938Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:21.582764Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:21.587033Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:21.586232Z&quot;}" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> vectors.loc[<span class="st">"a"</span>]                     <span class="co"># the row for a</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> vectors.loc[<span class="st">"b"</span>]                     <span class="co"># the row for b</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> vectors.loc[<span class="st">"c"</span>]                     <span class="co"># the row for c</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<p>Cosine similarity measures the <strong>angle</strong> between two vectors, and ignores their length:</p>
+<p><span class="math display">\[\cos(a, b) = \frac{a \cdot b}{\lVert a \rVert \, \lVert b \rVert}\]</span></p>
+<ul>
+<li><span class="math inline">\(a \cdot b\)</span> is the <strong>dot product</strong>: multiply the matching numbers, then add them up</li>
+<li><span class="math inline">\(\lVert a \rVert\)</span> is the <strong>length</strong> of <span class="math inline">\(a\)</span>: square each number, add them up, then take the square root</li>
+</ul>
+<p>The answer is between −1 and 1: <strong>1</strong> = same direction, <strong>0</strong> = unrelated, <strong>−1</strong> = opposite.</p>
+<section id="by-hand" class="level3">
+<h3 class="anchored" data-anchor-id="by-hand">1.1 By hand</h3>
+<p>Before you run the code, do it on paper for <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>:</p>
+<ul>
+<li><span class="math inline">\(a \cdot b = 2 \times 4 + 1 \times 2 + 0 \times 1 = 10\)</span></li>
+<li><span class="math inline">\(\lVert a \rVert = \sqrt{2^2 + 1^2 + 0^2} = \sqrt{5} = 2.24\)</span></li>
+<li><span class="math inline">\(\lVert b \rVert = \sqrt{4^2 + 2^2 + 1^2} = \sqrt{21} = 4.58\)</span></li>
+<li><span class="math inline">\(\cos(a, b) = 10 \,/\, (2.24 \times 4.58) = 0.98\)</span></li>
+</ul>
+<p>Now the same steps in Python:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:21.589055Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:21.588892Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:21.595043Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:21.594170Z&quot;}" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>dot <span class="op">=</span> np.<span class="bu">sum</span>(a <span class="op">*</span> b)                      <span class="co"># a * b multiplies the matching numbers; np.sum adds them up</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>length_a <span class="op">=</span> np.sqrt(np.<span class="bu">sum</span>(a <span class="op">**</span> <span class="dv">2</span>))       <span class="co"># the length of a</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>length_b <span class="op">=</span> np.sqrt(np.<span class="bu">sum</span>(b <span class="op">**</span> <span class="dv">2</span>))       <span class="co"># the length of b</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Dot product:"</span>, dot)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Lengths:"</span>, <span class="bu">round</span>(length_a, <span class="dv">2</span>), <span class="bu">round</span>(length_b, <span class="dv">2</span>))</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Cosine similarity:"</span>, <span class="bu">round</span>(dot <span class="op">/</span> (length_a <span class="op">*</span> length_b), <span class="dv">2</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dot product: 10
+Lengths: 2.24 4.58
+Cosine similarity: 0.98</code></pre>
+</div>
+</div>
+<p>Each vector is an <strong>arrow</strong> from the origin <span class="math inline">\((0, 0, 0)\)</span> to its three numbers. Plot the three arrows. <strong>Drag the plot to turn it</strong>, and look at the angles between the arrows:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:21.597132Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:21.596971Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:21.857713Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:21.856735Z&quot;}" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.graph_objects <span class="im">as</span> go                        <span class="co"># plotly: interactive plots</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> go.Figure()                                        <span class="co"># an empty plot</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, colour <span class="kw">in</span> [(<span class="st">"a"</span>, <span class="st">"red"</span>), (<span class="st">"b"</span>, <span class="st">"blue"</span>), (<span class="st">"c"</span>, <span class="st">"green"</span>)]:   <span class="co"># for each vector...</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> vectors.loc[name]                                <span class="co"># ...take its row from the dataframe</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    fig.add_trace(go.Scatter3d(                          <span class="co"># ...draw a line from the origin (0, 0, 0) to (X, Y, Z)</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>        x<span class="op">=</span>[<span class="dv">0</span>, v[<span class="st">"X"</span>]], y<span class="op">=</span>[<span class="dv">0</span>, v[<span class="st">"Y"</span>]], z<span class="op">=</span>[<span class="dv">0</span>, v[<span class="st">"Z"</span>]],</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>        mode<span class="op">=</span><span class="st">"lines+text"</span>, text<span class="op">=</span>[<span class="st">""</span>, name],</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        line<span class="op">=</span><span class="bu">dict</span>(color<span class="op">=</span>colour, width<span class="op">=</span><span class="dv">8</span>), textfont<span class="op">=</span><span class="bu">dict</span>(color<span class="op">=</span>colour, size<span class="op">=</span><span class="dv">20</span>)))</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>    fig.add_trace(go.Cone(                               <span class="co"># ...and draw an arrow head at the end</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>        x<span class="op">=</span>[v[<span class="st">"X"</span>]], y<span class="op">=</span>[v[<span class="st">"Y"</span>]], z<span class="op">=</span>[v[<span class="st">"Z"</span>]], u<span class="op">=</span>[v[<span class="st">"X"</span>]], v<span class="op">=</span>[v[<span class="st">"Y"</span>]], w<span class="op">=</span>[v[<span class="st">"Z"</span>]],</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        anchor<span class="op">=</span><span class="st">"tip"</span>, sizemode<span class="op">=</span><span class="st">"absolute"</span>, sizeref<span class="op">=</span><span class="fl">0.4</span>,</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>        colorscale<span class="op">=</span>[[<span class="dv">0</span>, colour], [<span class="dv">1</span>, colour]], showscale<span class="op">=</span><span class="va">False</span>))</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>fig.update_layout(                                       <span class="co"># the axes and the title</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    scene<span class="op">=</span><span class="bu">dict</span>(xaxis<span class="op">=</span><span class="bu">dict</span>(title<span class="op">=</span><span class="st">"X"</span>, <span class="bu">range</span><span class="op">=</span>[<span class="dv">0</span>, <span class="dv">4</span>]),</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>               yaxis<span class="op">=</span><span class="bu">dict</span>(title<span class="op">=</span><span class="st">"Y"</span>, <span class="bu">range</span><span class="op">=</span>[<span class="dv">0</span>, <span class="dv">4</span>]),</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>               zaxis<span class="op">=</span><span class="bu">dict</span>(title<span class="op">=</span><span class="st">"Z"</span>, <span class="bu">range</span><span class="op">=</span>[<span class="dv">0</span>, <span class="dv">4</span>])),</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"cos(a, b) = 0.98: small angle.   cos(a, c) = 0.14: large angle."</span>,</span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    width<span class="op">=</span><span class="dv">700</span>, height<span class="op">=</span><span class="dv">600</span>, showlegend<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>fig.show()                                               <span class="co"># draw the plot: drag it to turn it</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+<p><span class="math inline">\(b\)</span> is about 2 × <span class="math inline">\(a\)</span>: it is longer, but it points the <strong>same way</strong>. So the cosine similarity is close to 1.</p>
+</section>
+<section id="as-a-function" class="level3">
+<h3 class="anchored" data-anchor-id="as-a-function">1.2 As a function</h3>
+<p>We will use this many times, so we put the steps in a function (like <code>did_estimate</code> in Workshop 8):</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:21.968303Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:21.967275Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:21.978474Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:21.977380Z&quot;}" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cosine(u, v):                                            <span class="co"># a function: the cosine similarity of two vectors</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    dot <span class="op">=</span> np.<span class="bu">sum</span>(u <span class="op">*</span> v)                                      <span class="co"># the dot product</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> dot <span class="op">/</span> (np.sqrt(np.<span class="bu">sum</span>(u <span class="op">**</span> <span class="dv">2</span>)) <span class="op">*</span> np.sqrt(np.<span class="bu">sum</span>(v <span class="op">**</span> <span class="dv">2</span>)))   <span class="co"># divided by the two lengths</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"a and b:"</span>, <span class="bu">round</span>(cosine(a, b), <span class="dv">2</span>))                    <span class="co"># the same answer as above</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>a and b: 0.98</code></pre>
+</div>
+</div>
+</section>
+<section id="exercise-1" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-1">Exercise 1</h3>
+<ol type="1">
+<li>On paper, calculate the cosine similarity of <span class="math inline">\(a\)</span> and <span class="math inline">\(c\)</span>. Then check your answer with <code>cosine(a, c)</code>.</li>
+<li>Make a vector <code>d</code> that points in the <strong>opposite</strong> direction to <span class="math inline">\(a\)</span>. What is <code>cosine(a, d)</code>?</li>
+<li>What is <code>cosine(a, 10 * a)</code>? Why?</li>
+</ol>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:21.982841Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:21.982497Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:21.987280Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:21.986308Z&quot;}" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># your code here</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+</section>
+<section id="your-face-as-128-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="your-face-as-128-numbers">2. Your face as 128 numbers</h2>
+<p>A face-recognition model turns a photo of a face into <strong>128 numbers</strong>. It is the same model as in the <a href="https://oballinger.github.io/BASC0005/slides/w09.html">lecture demo</a>.</p>
+<p><strong>Privacy:</strong> this notebook sends your photos to Google, and the photos stay in your saved notebook. To remove them, click <em>Edit → Clear all outputs</em>. If you do not want to use your own face, use a photo of a famous person. Upload a photo of a friend only if they agree.</p>
+<p>Take a photo of yourself. (No webcam? Change <code>take_photo()</code> to <code>upload_photo()</code>.)</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:21.990918Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:21.990633Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:22.084710Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:22.083691Z&quot;}" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>my_photo <span class="op">=</span> take_photo()                  <span class="co"># opens your webcam</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>my_photo                                 <span class="co"># shows the photo</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<p><img src="W09. Embeddings_files/figure-html/cell-10-output-1.png" class="img-fluid"></p>
+</div>
+</div>
+<p>Now upload a photo of <strong>another face</strong> (JPG or PNG): a friend, or a famous person.</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:22.097592Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:22.097392Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:22.136860Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:22.136101Z&quot;}" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>other_photo <span class="op">=</span> upload_photo()             <span class="co"># choose a photo from your computer</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>other_photo                              <span class="co"># shows the photo</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<p><img src="W09. Embeddings_files/figure-html/cell-11-output-1.png" class="img-fluid"></p>
+</div>
+</div>
+<p><code>face_to_numbers()</code> finds the face, cuts it out, and turns it into 128 numbers. (The saved pictures in this notebook show a NASA astronaut, and a dark mirror image of the same photo.)</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:22.145208Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:22.145043Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:22.328502Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:22.328015Z&quot;}" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>me <span class="op">=</span> face_to_numbers(my_photo)           <span class="co"># my face, as a vector</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>other <span class="op">=</span> face_to_numbers(other_photo)     <span class="co"># the other face, as a vector</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(me), <span class="st">"numbers"</span>)                <span class="co"># how many numbers?</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(me[:<span class="dv">8</span>].<span class="bu">round</span>(<span class="dv">2</span>))                   <span class="co"># the first 8</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="W09. Embeddings_files/figure-html/cell-12-output-1.png" class="img-fluid"></p>
+</div>
+<div class="cell-output cell-output-display">
+<p><img src="W09. Embeddings_files/figure-html/cell-12-output-2.png" class="img-fluid"></p>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>128 numbers
+[ 0.31 -1.86  1.45  1.98  0.13 -0.11  1.02  0.39]</code></pre>
+</div>
+</div>
+<p>One number means nothing on its own: there is no “nose number”. The meaning is in the pattern. Plot the two patterns as colours:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:22.330456Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:22.330275Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:22.403976Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:22.403405Z&quot;}" data-execution_count="12">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="fl">1.5</span>))                                   <span class="co"># a wide, short plot</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>plt.imshow([me, other], aspect<span class="op">=</span><span class="st">"auto"</span>, cmap<span class="op">=</span><span class="st">"viridis"</span>)          <span class="co"># one row per face, one column per number</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>plt.yticks([<span class="dv">0</span>, <span class="dv">1</span>], [<span class="st">"me"</span>, <span class="st">"other"</span>])                             <span class="co"># label the rows</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"The 128 numbers"</span>)                                   <span class="co"># label the x-axis</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>plt.show()                                                      <span class="co"># draw the plot</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="W09. Embeddings_files/figure-html/cell-13-output-1.png" class="img-fluid"></p>
+</div>
+</div>
+<p>Now use <strong>your</strong> <code>cosine()</code> function from Section 1:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:22.406594Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:22.406438Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:22.411331Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:22.410654Z&quot;}" data-execution_count="13">
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">round</span>(cosine(me, other), <span class="dv">2</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<pre><code>0.94</code></pre>
+</div>
+</div>
+<p>For this model, two photos of the <strong>same person</strong> usually score above <strong>0.36</strong>. Different people usually score near 0.</p>
+<section id="exercise-2" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-2">Exercise 2</h3>
+<p>Take or upload more photos, and calculate the cosine similarity for each pair. Double-click this cell and fill in the table:</p>
+<table class="table">
+<thead>
+<tr class="header">
+<th>Photos</th>
+<th>Cosine similarity</th>
+<th>Above 0.36?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Me, and me with my head turned</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Me, and me with glasses or a hat</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Me and the person next to me (ask first!)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Your phone unlocks if the score is above a cut-off. What goes wrong if the cut-off is too low? What if it is too high?</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:22.414679Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:22.414521Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:22.417759Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:22.417036Z&quot;}" data-execution_count="14">
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># your code here</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="which-celebrity-do-you-look-like" class="level3">
+<h3 class="anchored" data-anchor-id="which-celebrity-do-you-look-like">2.1 Which celebrity do you look like?</h3>
+<p>We used the same face model to turn about <strong>1,000 celebrities</strong> into 128 numbers each. Load the results:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:22.420246Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:22.420090Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:23.378753Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:23.377856Z&quot;}" data-execution_count="15">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>celebs <span class="op">=</span> pd.read_parquet(<span class="st">"https://storage.googleapis.com/qm2/2627/w09/celebs.parquet"</span>)   <span class="co"># load the data from the web</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(celebs), <span class="st">"celebrities"</span>)        <span class="co"># how many rows (celebrities)?</span></span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>celebs.head()                            <span class="co"># one row per celebrity: name, a small photo, and its embedding (128 numbers)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>997 celebrities</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<div>
+
+
+<table class="dataframe table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">name</th>
+<th data-quarto-table-cell-role="th">photo</th>
+<th data-quarto-table-cell-role="th">embedding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>Aaron Eckhart</td>
+<td>b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00...</td>
+<td>[1.3712999820709229, 0.9275000095367432, 1.155...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>Aaron Paul</td>
+<td>b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00...</td>
+<td>[0.13259999454021454, -2.1530001163482666, 0.6...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>Aaron Rodgers</td>
+<td>b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00...</td>
+<td>[-1.0722999572753906, -1.01419997215271, -0.07...</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>Aaron Taylor-Johnson</td>
+<td>b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00...</td>
+<td>[0.3192000091075897, -0.1429000049829483, 1.50...</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>Abbi Jacobson</td>
+<td>b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00...</td>
+<td>[-0.24580000340938568, -0.49050000309944153, 0...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>To find your look-alike, calculate the cosine similarity between <strong>your</strong> face and <strong>every</strong> celebrity, with a loop:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:23.381074Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:23.380833Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:23.761329Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:23.760487Z&quot;}" data-execution_count="16">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>scores <span class="op">=</span> []                                      <span class="co"># an empty list for the scores</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> embedding <span class="kw">in</span> celebs[<span class="st">"embedding"</span>]:                <span class="co"># for each celebrity...</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    scores.append(cosine(me, embedding))           <span class="co"># ...calculate the cosine similarity with my face</span></span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>celebs[<span class="st">"similarity"</span>] <span class="op">=</span> scores                    <span class="co"># add the scores to the dataframe as a new column</span></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>top5 <span class="op">=</span> celebs.sort_values(<span class="st">"similarity"</span>, ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">5</span>)   <span class="co"># the 5 highest scores</span></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>show_celebs(top5)                                                  <span class="co"># show their photos</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="exercise-3" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-3">Exercise 3</h3>
+<ol type="1">
+<li>Find the look-alikes for <code>other</code> (the second photo).</li>
+<li>Plot a histogram of <code>celebs["similarity"]</code>. Where is your top score? How many celebrities score above 0.36?</li>
+<li>Is your top score above 0.36? You are not that celebrity! Why do strangers sometimes score high when we compare one face with 1,000 faces? What does this mean if the police search for a face among millions of photos?</li>
+</ol>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:23.769488Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:23.769307Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:23.773038Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:23.772303Z&quot;}" data-execution_count="17">
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># your code here</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="the-hypersphere-of-faces" class="level3">
+<h3 class="anchored" data-anchor-id="the-hypersphere-of-faces">2.2 The hypersphere of faces</h3>
+<p>Cosine similarity only looks at the <strong>direction</strong> of a vector, not its length. So we can divide every embedding by its length, to give every face a length of 1. Now every face is a point on a <strong>sphere</strong> in 128 dimensions (a <strong>hypersphere</strong>). Two faces that look alike are close together on the sphere.</p>
+<p>We cannot draw 128 dimensions, so we use <strong>PCA</strong> (from the lecture) to squash them into 3, and divide by the length again to put each point on a normal sphere. Your face is the red point. Drag the sphere to turn it, and hover over a point to see the name.</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:23.775809Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:23.775656Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:24.169245Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:24.168371Z&quot;}" data-execution_count="18">
+<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.decomposition <span class="im">import</span> PCA                    <span class="co"># PCA: squashes many dimensions into a few</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> plotly.express <span class="im">as</span> px                              <span class="co"># plotly express: simple interactive plots</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>faces <span class="op">=</span> np.stack(celebs[<span class="st">"embedding"</span>])                    <span class="co"># a table of numbers: one row per celebrity, 128 columns</span></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>faces <span class="op">=</span> np.vstack([faces, me])                           <span class="co"># add my face as the last row</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>lengths <span class="op">=</span> np.sqrt(np.<span class="bu">sum</span>(faces <span class="op">**</span> <span class="dv">2</span>, axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>))   <span class="co"># the length of each row</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>faces <span class="op">=</span> faces <span class="op">/</span> lengths                                  <span class="co"># every face now has length 1: a point on the hypersphere</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a>xyz <span class="op">=</span> PCA(n_components<span class="op">=</span><span class="dv">3</span>).fit_transform(faces)           <span class="co"># squash 128 numbers into 3</span></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>xyz <span class="op">=</span> xyz <span class="op">/</span> np.sqrt(np.<span class="bu">sum</span>(xyz <span class="op">**</span> <span class="dv">2</span>, axis<span class="op">=</span><span class="dv">1</span>, keepdims<span class="op">=</span><span class="va">True</span>))   <span class="co"># length 1 again: a point on a normal sphere</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> pd.DataFrame(xyz, columns<span class="op">=</span>[<span class="st">"X"</span>, <span class="st">"Y"</span>, <span class="st">"Z"</span>])      <span class="co"># a dataframe with X, Y and Z columns</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>points[<span class="st">"name"</span>] <span class="op">=</span> <span class="bu">list</span>(celebs[<span class="st">"name"</span>]) <span class="op">+</span> [<span class="st">"ME"</span>]           <span class="co"># the name of each point</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>points[<span class="st">"who"</span>] <span class="op">=</span> [<span class="st">"celebrity"</span>] <span class="op">*</span> <span class="bu">len</span>(celebs) <span class="op">+</span> [<span class="st">"me"</span>]     <span class="co"># celebrity or me?</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> px.scatter_3d(points, x<span class="op">=</span><span class="st">"X"</span>, y<span class="op">=</span><span class="st">"Y"</span>, z<span class="op">=</span><span class="st">"Z"</span>, hover_name<span class="op">=</span><span class="st">"name"</span>, color<span class="op">=</span><span class="st">"who"</span>,</span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>                    color_discrete_map<span class="op">=</span>{<span class="st">"celebrity"</span>: <span class="st">"grey"</span>, <span class="st">"me"</span>: <span class="st">"red"</span>})   <span class="co"># one point per face</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>fig.update_traces(marker<span class="op">=</span><span class="bu">dict</span>(size<span class="op">=</span><span class="dv">3</span>))                   <span class="co"># small points</span></span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>u, v <span class="op">=</span> np.mgrid[<span class="dv">0</span>:<span class="dv">2</span> <span class="op">*</span> np.pi:<span class="ot">40j</span>, <span class="dv">0</span>:np.pi:<span class="ot">20j</span>]            <span class="co"># angles around the sphere</span></span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>fig.add_surface(x<span class="op">=</span>np.cos(u) <span class="op">*</span> np.sin(v), y<span class="op">=</span>np.sin(u) <span class="op">*</span> np.sin(v), z<span class="op">=</span>np.cos(v),   <span class="co"># a see-through sphere of radius 1</span></span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>                opacity<span class="op">=</span><span class="fl">0.15</span>, showscale<span class="op">=</span><span class="va">False</span>, colorscale<span class="op">=</span>[[<span class="dv">0</span>, <span class="st">"lightblue"</span>], [<span class="dv">1</span>, <span class="st">"lightblue"</span>]], hoverinfo<span class="op">=</span><span class="st">"skip"</span>)</span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>fig.update_layout(width<span class="op">=</span><span class="dv">750</span>, height<span class="op">=</span><span class="dv">700</span>, title<span class="op">=</span><span class="st">"1,000 celebrity faces on a sphere"</span>)</span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>fig.show()                                               <span class="co"># draw the plot: drag it to turn it</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+<p><em>Be careful:</em> like t-SNE, this is only a <strong>picture</strong>. Squashing 128 dimensions into 3 loses most of the information, so two points that are close on this sphere are not always close in 128 dimensions. To measure similarity, use cosine similarity on the full embeddings, as in Section 2.1.</p>
+</section>
+</section>
+<section id="satellite-photos" class="level2">
+<h2 class="anchored" data-anchor-id="satellite-photos">3. Satellite photos</h2>
+<p>The same idea works for any image. Here we use <strong>1,000 satellite photos</strong> of 45 types of place, from a public dataset called <a href="https://huggingface.co/datasets/timm/resisc45">RESISC45</a>. We turn each photo into a vector in two ways:</p>
+<ul>
+<li><strong>Pixels</strong>: a photo is made of tiny coloured dots. We shrink each photo to 32 × 32 dots, with 3 colours each: 3,072 numbers.</li>
+<li><strong>Embeddings</strong>: the <strong>CLIP</strong> model (OpenAI, 2021) learned from 400 million photos and their captions. It turns each photo into 512 numbers.</li>
+</ul>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:24.223106Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:24.221660Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:25.287594Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:25.286648Z&quot;}" data-execution_count="19">
+<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>places <span class="op">=</span> pd.read_parquet(<span class="st">"https://storage.googleapis.com/qm2/2627/w09/places.parquet"</span>)   <span class="co"># load the data from the web</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(places), <span class="st">"photos"</span>)             <span class="co"># how many rows (photos)?</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>places.head()                            <span class="co"># one row per photo</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>1000 photos</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="19">
+<div>
+
+
+<table class="dataframe table table-sm table-striped small" data-quarto-postprocess="true" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">type</th>
+<th data-quarto-table-cell-role="th">photo</th>
+<th data-quarto-table-cell-role="th">pixels</th>
+<th data-quarto-table-cell-role="th">embedding</th>
+<th data-quarto-table-cell-role="th">map_x</th>
+<th data-quarto-table-cell-role="th">map_y</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">0</td>
+<td>golf_course</td>
+<td>b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00...</td>
+<td>[77, 84, 68, 93, 95, 81, 116, 114, 101, 109, 1...</td>
+<td>[-0.539900004863739, 0.016699999570846558, 0.2...</td>
+<td>-27.123878</td>
+<td>17.943714</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">1</td>
+<td>cloud</td>
+<td>b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00...</td>
+<td>[42, 28, 28, 41, 27, 27, 35, 20, 21, 25, 10, 1...</td>
+<td>[0.03590000048279762, -0.058400001376867294, 0...</td>
+<td>23.587908</td>
+<td>-3.373643</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">2</td>
+<td>circular_farmland</td>
+<td>b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00...</td>
+<td>[45, 59, 42, 47, 60, 44, 79, 88, 77, 78, 87, 7...</td>
+<td>[0.1315000057220459, -0.2549999952316284, 0.76...</td>
+<td>17.601519</td>
+<td>-12.165048</td>
+</tr>
+<tr class="even">
+<td data-quarto-table-cell-role="th">3</td>
+<td>commercial_area</td>
+<td>b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00...</td>
+<td>[136, 135, 120, 82, 81, 70, 108, 111, 102, 110...</td>
+<td>[0.06809999793767929, 0.007300000172108412, 0....</td>
+<td>-21.824722</td>
+<td>-14.230139</td>
+</tr>
+<tr class="odd">
+<td data-quarto-table-cell-role="th">4</td>
+<td>island</td>
+<td>b'\xff\xd8\xff\xe0\x00\x10JFIF\x00\x01\x01\x00...</td>
+<td>[74, 97, 148, 75, 97, 152, 76, 97, 151, 77, 98...</td>
+<td>[0.30300000309944153, 0.0982000008225441, 0.15...</td>
+<td>43.883057</td>
+<td>14.241289</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Columns: <code>type</code> (the type of place), <code>photo</code> (a small copy of the photo), <code>pixels</code> (3,072 numbers), <code>embedding</code> (512 numbers), and <code>map_x</code>, <code>map_y</code> (for the map in Section 4). We calculated the embeddings with CLIP on our own computer, so you do not have to download the model (600 MB).</p>
+<p>Put the pixels and the embeddings in two tables of numbers, with one row per photo:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:25.291711Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:25.291520Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:25.318315Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:25.317319Z&quot;}" data-execution_count="20">
+<div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>pixels <span class="op">=</span> np.stack(places[<span class="st">"pixels"</span>]).astype(<span class="bu">float</span>)    <span class="co"># 1,000 rows, 3,072 columns</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>embeddings <span class="op">=</span> np.stack(places[<span class="st">"embedding"</span>])           <span class="co"># 1,000 rows, 512 columns</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pixels.shape)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(embeddings.shape)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(1000, 3072)
+(1000, 512)</code></pre>
+</div>
+</div>
+<section id="nearest-neighbours" class="level3">
+<h3 class="anchored" data-anchor-id="nearest-neighbours">3.1 Nearest neighbours</h3>
+<p>To find the photos most like photo number 45, we compare it with <strong>all</strong> 1,000 photos, and keep the highest scores. This is <strong>nearest-neighbour search</strong>.</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:25.322266Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:25.322074Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:25.636466Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:25.635633Z&quot;}" data-execution_count="21">
+<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> most_similar(number, vectors):                   <span class="co"># a function: the 5 photos most like photo 'number'</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> []                                      <span class="co"># an empty list for the scores</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> vectors:                                <span class="co"># for each photo...</span></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>        scores.append(cosine(vectors[number], v))    <span class="co"># ...compare it with our photo</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> pd.Series(scores)                       <span class="co"># make the list a pandas series</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> scores.drop(number)                     <span class="co"># leave out our photo: it always matches itself</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> scores.sort_values(ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">5</span>)   <span class="co"># give back the 5 highest scores</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> most_similar(<span class="dv">45</span>, pixels)                      <span class="co"># compare the pixels</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>show_photos(<span class="dv">45</span>, best)                                <span class="co"># show photo 45, then its 5 neighbours</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="W09. Embeddings_files/figure-html/cell-22-output-1.png" class="img-fluid"></p>
+</div>
+</div>
+<p>The colours match, but there are no ships. Now compare the <strong>embeddings</strong>:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:25.644299Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:25.644113Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:26.008038Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:26.007219Z&quot;}" data-execution_count="22">
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>best <span class="op">=</span> most_similar(<span class="dv">45</span>, embeddings)                  <span class="co"># compare the embeddings</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>show_photos(<span class="dv">45</span>, best)                                <span class="co"># show photo 45, then its 5 neighbours</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="W09. Embeddings_files/figure-html/cell-23-output-1.png" class="img-fluid"></p>
+</div>
+</div>
+<p>The embedding captures <strong>what is in the photo</strong>, not only its colours.</p>
+</section>
+<section id="exercise-4" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-4">Exercise 4</h3>
+<ol type="1">
+<li>Try three other photos (any number from 0 to 999). For each one, count how many of the 5 neighbours are the <strong>same type</strong>, for pixels and for embeddings.</li>
+<li><strong>Harder:</strong> write a loop that does this for the first 100 photos. What is the average for pixels, and for embeddings? (Hint: <code>places["type"][best.index]</code> gives the types of the 5 neighbours.)</li>
+</ol>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:26.016007Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:26.015833Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:26.019472Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:26.018724Z&quot;}" data-execution_count="23">
+<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># your code here</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+</section>
+<section id="search-with-words" class="level3">
+<h3 class="anchored" data-anchor-id="search-with-words">3.2 Search with words</h3>
+<p>CLIP learned from photos <strong>and their captions</strong>, so it can also turn <strong>words</strong> into 512 numbers, in the same space as the photos. We did this for a list of words. Load them:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:26.022763Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:26.022557Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:26.433495Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:26.432017Z&quot;}" data-execution_count="24">
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>queries <span class="op">=</span> pd.read_parquet(<span class="st">"https://storage.googleapis.com/qm2/2627/w09/queries.parquet"</span>)   <span class="co"># load the data from the web</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">list</span>(queries[<span class="st">"words"</span>]))            <span class="co"># the words you can search for</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>['a football stadium', 'a recipe for banana bread', 'rich people', 'poor people', 'ships in a harbour', 'planes at an airport', 'a swimming pool', 'a castle', 'somewhere to go on holiday', 'a prison', 'a nuclear weapon', 'snow on mountains', 'a bridge over a river', 'a traffic jam', 'a place to play tennis', 'houses in the desert', 'a power station', 'an island with a beach', 'a photo of a cat', 'a crime scene', 'a church', 'a farm', 'a forest fire', 'a golf course', 'a beach', 'a desert', 'a city', 'a village', 'a factory', 'oil tanks', 'a train station', 'a motorway', 'a river', 'a lake', 'a wedding', 'a place to watch sport', 'somewhere quiet', 'somewhere busy', 'pollution', 'nature', 'money', 'danger', 'happiness', 'London', 'New York', 'the Arctic', 'a hurricane', 'a car park full of cars', 'an empty car park', 'round fields', 'a building site', 'a palace', 'a school', 'a hospital', 'a military base', 'a refugee camp', 'a stadium full of people', 'a roundabout', 'a baseball game', 'clouds', 'a swamp', 'a mountain', 'a big house with a garden']</code></pre>
+</div>
+</div>
+<p>Now compare the words’ embedding with every photo:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:26.438854Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:26.438402Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:26.705957Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:26.705123Z&quot;}" data-execution_count="25">
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> search(words):                                   <span class="co"># a function: the 5 photos most like some words</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>    row <span class="op">=</span> queries[queries[<span class="st">"words"</span>] <span class="op">==</span> words]         <span class="co"># find the words in the list</span></span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(row) <span class="op">==</span> <span class="dv">0</span>:                                <span class="co"># if they are not in the list...</span></span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="st">"Choose words from the list above"</span>)    <span class="co"># ...say so, and stop</span></span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span></span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>    query <span class="op">=</span> row[<span class="st">"embedding"</span>].iloc[<span class="dv">0</span>]                 <span class="co"># the words, as 512 numbers</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> []                                      <span class="co"># an empty list for the scores</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> embeddings:                             <span class="co"># for each photo...</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>        scores.append(cosine(query, v))              <span class="co"># ...compare it with the words</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> pd.Series(scores)                       <span class="co"># make the list a pandas series</span></span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>    best <span class="op">=</span> scores.sort_values(ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">5</span>)   <span class="co"># the 5 highest scores</span></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>    show_results(best)                               <span class="co"># show the photos and their scores</span></span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a>search(<span class="st">"a football stadium"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="W09. Embeddings_files/figure-html/cell-26-output-1.png" class="img-fluid"></p>
+</div>
+</div>
+<p>For this model, scores between words and photos are low: <strong>0.3 is a high score</strong>. Each model has its own scale.</p>
+</section>
+<section id="exercise-5" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-5">Exercise 5</h3>
+<ol type="1">
+<li>Search for three other things from the list. What works well?</li>
+<li>Search for <code>"a recipe for banana bread"</code>. There is no such photo. What happens? How could you stop this?</li>
+<li>Search for <code>"rich people"</code>, then for <code>"poor people"</code>. What does CLIP show? Where did it learn this? Should a government use it to find poor areas?</li>
+</ol>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:26.713690Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:26.713522Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:26.969908Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:26.969128Z&quot;}" data-execution_count="26">
+<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>search(<span class="st">"a swimming pool"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="W09. Embeddings_files/figure-html/cell-27-output-1.png" class="img-fluid"></p>
+</div>
+</div>
+</section>
+</section>
+<section id="visualisation-a-map-of-the-embeddings" class="level2">
+<h2 class="anchored" data-anchor-id="visualisation-a-map-of-the-embeddings">4. Visualisation: a map of the embeddings</h2>
+<p>Each photo is a vector of 512 numbers. We cannot plot 512 dimensions, so we use <strong>t-SNE</strong>. It squashes the 512 numbers into 2, and tries to keep similar photos close together. Then we draw each photo at its position on the map:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:26.977900Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:26.977735Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:28.067265Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:28.066311Z&quot;}" data-execution_count="27">
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>draw_map()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="W09. Embeddings_files/figure-html/cell-28-output-1.png" class="img-fluid"></p>
+</div>
+</div>
+<p>Can you find the sea? The farms? The city? Nobody told CLIP about these groups.</p>
+<p>Put a red box around one type of photo:</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:28.078662Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:28.078390Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:29.257637Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:29.256798Z&quot;}" data-execution_count="28">
+<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>draw_map(<span class="st">"airplane"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<p><img src="W09. Embeddings_files/figure-html/cell-29-output-1.png" class="img-fluid"></p>
+</div>
+</div>
+<section id="exercise-6" class="level3">
+<h3 class="anchored" data-anchor-id="exercise-6">Exercise 6</h3>
+<ol type="1">
+<li>Change <code>"airplane"</code> to other types: for example <code>"stadium"</code>, <code>"forest"</code> or <code>"church"</code>. Which types make one tight group? Which are spread over the map? Why?</li>
+<li>Use <code>search()</code> to find the photos for some words, and then find them on the map.</li>
+</ol>
+<p><em>Be careful:</em> t-SNE is a tool to <strong>look</strong> at your data, not to measure it. The size of a group, and the distance between two groups, can mislead you. To measure similarity, use cosine similarity on the full vectors, as in Section 3.</p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:29.268455Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:29.268223Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:29.273341Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:29.272504Z&quot;}" data-execution_count="29">
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>draw_map(<span class="st">"change this word"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Choose one of these types: airplane, airport, baseball_diamond, basketball_court, beach, bridge, chaparral, church, circular_farmland, cloud, commercial_area, dense_residential, desert, forest, freeway, golf_course, ground_track_field, harbor, industrial_area, intersection, island, lake, meadow, medium_residential, mobile_home_park, mountain, overpass, palace, parking_lot, railway, railway_station, rectangular_farmland, river, roundabout, runway, sea_ice, ship, snowberg, sparse_residential, stadium, storage_tank, tennis_court, terrace, thermal_power_station, wetland</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="assessed-question" class="level1">
+<h1>Assessed Question</h1>
+<p>The URL below contains the celebrity data: one row per celebrity, with the same columns as the <code>celebs</code> dataframe above (<code>name</code>, <code>photo</code> and <code>embedding</code>).</p>
+<p>https://oballinger.github.io/BASC0005/data/assessed/w09_celebs.parquet</p>
+<p>Note that the file may have been corrupted; some values or labels may be wrong, so make sure to sense-check your data before answering.</p>
+<p><strong>QUESTION: Calculate the cosine similarity between Brad Pitt’s embedding and the embedding of every other celebrity. Which celebrity who is not Brad Pitt looks most like Brad Pitt?</strong></p>
+<div class="cell" data-execution="{&quot;iopub.execute_input&quot;:&quot;2026-12-11T13:41:29.276142Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-11T13:41:29.275884Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-11T13:41:29.280031Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-11T13:41:29.279142Z&quot;}" data-execution_count="30">
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># your code here</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div>
+<section id="recap" class="level2">
+<h2 class="anchored" data-anchor-id="recap">Recap</h2>
+<ol type="1">
+<li><strong>Cosine similarity</strong> = the dot product divided by the two lengths. It measures the angle between two vectors: 1 = same direction, 0 = unrelated.</li>
+<li>A face model turns a face into 128 numbers. Strangers can pass a cut-off by chance when we compare one face with many.</li>
+<li>Embeddings capture <strong>what is in</strong> an image, much better than pixels. CLIP puts words and images in the same space, but it also learned stereotypes.</li>
+<li><strong>t-SNE</strong> draws embeddings as a map, so that you can look at them.</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button', {
+    text: function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+  });
+  clipboard.on('success', function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  });
+  function tippyHover(el, contentFn) {
+    const config = {
+      allowHTML: true,
+      content: contentFn,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start'
+    };
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      return note.innerHTML;
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../slides/w09.html" class="pagination-link">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Lecture slides</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../slides/w10.html" class="pagination-link">
+        <span class="nav-page-text"><span class="chapter-title">Lecture slides</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+</body></html>
